@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christ In Us Ministry</title><meta name="description" content="Events, daily devotionals, photos, giving and prayer requests — Christ In Us Ministry, Moline, Illinois."><meta property="og:title" content="Christ In Us Ministry"><meta property="og:description" content="Events, daily devotionals, photos, giving and prayer requests — Christ In Us Ministry, Moline, Illinois."><meta property="og:image" content="https://christinusministry.org/thumb.jpg"><meta property="og:url" content="https://christinusministry.org/"><meta name="twitter:card" content="summary_large_image"><link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, welcoming church notice board — clear, calm, trustworthy
+   IDEA: the church's lobby board: this week's flyer pinned up, events, photos, a giving box
+   PICTURE: this week's flyer as the hero, large, beside the quick actions
+   COLOUR and TYPE: the ministry's own colours — deep navy ink, gold accent, ivory wall; Lora headings, Poppins text
+   LAYOUT: hero (name + actions + flyer), then events, announcements, photos, videos, give, prayer, footer */
+:root{color-scheme:light dark;--bg:light-dark(#f8f4ea,#0d1124);--panel:light-dark(#ffffff,#161b33);--ink:light-dark(#18234d,#eef0f8);--muted:light-dark(#5a6283,#a6accb);--line:light-dark(#e6dfcd,#283053);--gold:light-dark(#9c6c12,#e8bd5c);--navy:#18234d;--cream:#fdf8ec}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(28px,4vw,56px) 0}
+h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:6px}
+.lead{color:var(--muted);margin:0 0 22px;max-width:62ch}
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:52px;height:52px;flex:none;aspect-ratio:1;object-fit:contain}
+.brand b{display:block;font:600 17px/1.1 Poppins,sans-serif;letter-spacing:.02em}
+.brand small{color:var(--gold);font-size:13px}
+.lang{display:flex;align-items:center;gap:4px;border:2px solid var(--gold);border-radius:999px;padding:4px 4px 4px 12px;background:var(--panel);box-shadow:0 0 0 4px rgba(232,189,92,.18);color:var(--gold)}
+.lang button{all:unset;cursor:pointer;padding:10px 16px;min-height:24px;border-radius:999px;font:700 16px Poppins,sans-serif;color:var(--ink)}
+.lang button[aria-pressed=true]{background:var(--gold);color:#14204a}
+.langfab{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;padding:14px 20px;border-radius:999px;background:#e8bd5c;color:#14204a;font:700 16px Poppins,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.28)}
+.langfab:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:600px){.lang{padding:3px;gap:2px;flex:none}.lang svg{display:none}.lang button{padding:8px 11px;font-size:14px}}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel)}
+/* visit strip */
+.visit{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:12px;padding:16px 18px;border-radius:16px;background:var(--panel);border:1px solid var(--line);max-width:560px}
+.visit .addr{display:flex;align-items:center;gap:10px;font-weight:500;line-height:1.35}
+.visit .addr svg{width:26px;height:26px;color:var(--gold);flex:none}
+.vbtns{display:flex;flex-wrap:wrap;gap:8px}
+.vbtns .btn{display:inline-flex;align-items:center;gap:8px}
+.vbtns svg{width:18px;height:18px}
+/* announcements */
+.ann{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.ann article{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:18px 20px}
+.ann .k{font:600 12.5px Poppins,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.ann h3{font-size:19px;margin:0 0 6px}
+.ann p{margin:0;color:var(--muted)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px) clamp(20px,4vw,56px);align-items:center;padding:clamp(8px,2vw,24px) 0 clamp(28px,4vw,56px)}
+.feature{grid-column:1/-1}
+.intro{grid-column:1/-1;text-align:center}
+.intro .verse{margin:0 auto 4px}
+.intro h1{margin:6px 0 8px}
+.side{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:stretch}
+.side .acts{flex:1 1 420px}
+.side .visit{flex:1 1 360px;margin-top:0}
+.hero h1{font-size:clamp(36px,5.4vw,58px);margin:8px 0 14px}
+.kicker{color:var(--gold);font-weight:600;font-size:14px}
+.verse{font:italic 500 19px/1.5 Lora,serif;color:var(--muted);margin:0 0 24px;max-width:46ch}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:560px}
+.act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;text-decoration:none;padding:16px 8px;min-height:96px;border-radius:16px;background:var(--panel);border:1px solid var(--line);font-weight:600;font-size:14.5px}
+.act svg{width:30px;height:30px}
+.act.main{background:var(--navy);color:#fff;border-color:var(--navy)}
+.act.main svg{color:#e8bd5c}
+.act.give,.btn.give{background:#b8436e;color:#fff;border-color:#b8436e}
+.act.give svg{color:#ffd6e4}
+.act:focus-visible,.nav a:focus-visible,.lang button:focus-visible,.flyer:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.heroimg{all:unset;cursor:zoom-in;display:block;width:100%;border-radius:18px;overflow:hidden;box-shadow:0 2px 4px rgba(0,0,0,.12),0 20px 50px rgba(20,30,80,.25)}
+.heroimg img{display:block;width:100%;height:auto}
+.heroimg.portrait{max-width:min(100%,420px);margin:0 auto}
+.today{max-width:760px;margin:16px auto 0;text-align:center}
+.today p{margin:6px 0 0;font:500 17px/1.5 Poppins,sans-serif;color:var(--ink)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--gold);margin-top:10px}
+/* events */
+.events{display:grid;gap:14px}
+.ev{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.date{background:var(--navy);color:#fff;border-radius:14px;text-align:center;padding:12px 6px}
+.date .m{font-size:13px;font-weight:600;color:#e8bd5c;text-transform:uppercase}
+.date .d{font:700 38px/1 Lora,serif}
+.date .w{font-size:13px;opacity:.85}
+.ev h3{font-size:22px;margin-bottom:6px}
+.ev p{margin:2px 0;color:var(--muted)}
+.ev .t{color:var(--ink);font-weight:600}
+.ev>*{min-width:0}
+.tbc{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:light-dark(#f5e7c6,#3a3220);color:var(--gold)}
+.where{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:16px;color:var(--muted)}
+/* flyers / photos */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,240px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px}
+.flyer{all:unset;cursor:zoom-in;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
+.flyer img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px rgba(20,30,80,.16);display:block}
+.flyer span{font-size:14px;font-weight:500}
+.fcell{display:flex;flex-direction:column;gap:10px;scroll-snap-align:start}
+.flisten{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 12px 0 8px;white-space:nowrap;border:0;border-radius:999px;background:#e8bd5c;color:#1a1530;font:700 14.5px Poppins,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(232,189,92,.35)}
+.flisten i{flex:none;font-style:normal;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#1a1530;color:#e8bd5c;font-size:14px;padding-left:3px}
+.flisten:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.audw{text-align:center;padding:10px 14px 0}.audw p{margin:0 0 6px;font-size:15px;color:#f3d79a}.audw audio{width:min(640px,94%)}
+.btn.listen{background:#e8bd5c;color:#1a1530;grid-column:1/-1;font-size:17px}
+.album{background:var(--panel);border:1px dashed var(--line);border-radius:18px;padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.album svg{width:56px;height:56px;color:var(--gold)}
+.album h3{font-size:22px;margin-bottom:4px}
+.album p{margin:0;color:var(--muted)}
+.how{margin-top:14px;font-size:14.5px;color:var(--muted)}
+#albums{display:grid;gap:14px}
+.alb{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.alb summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px}
+.alb summary::-webkit-details-marker{display:none}
+.alb summary img{width:84px;height:84px;object-fit:cover;border-radius:12px;display:block}
+.alb summary .ph{width:84px;height:84px;border-radius:12px;border:1px dashed var(--line);display:grid;place-items:center;color:var(--gold)}
+.alb summary h3{font-size:20px;margin:0 0 2px}
+.alb summary p{margin:0;color:var(--muted);font-size:14.5px}
+.alb summary .chev{width:28px;height:28px;color:var(--muted);transition:transform .2s}
+.alb[open] summary .chev{transform:rotate(180deg)}
+.alb .body{padding:4px 16px 18px}
+.alb h4{font:600 13px Poppins,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:16px 0 10px}
+.alb .note{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tile{all:unset;cursor:zoom-in;position:relative;display:block;border-radius:10px;overflow:hidden;aspect-ratio:1;background:var(--line)}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.tile:hover img{transform:scale(1.04)}
+.tile:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tile .play{position:absolute;inset:auto auto 8px 8px;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.62);color:#fff;font:600 12.5px Poppins,sans-serif;padding:5px 10px 5px 8px;border-radius:999px}
+.tile .play svg{width:14px;height:14px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.alb summary{grid-template-columns:64px minmax(0,1fr) auto;gap:12px}.alb summary img,.alb summary .ph{width:64px;height:64px}.alb summary h3{font-size:17px}}
+/* cards row */
+.trio,.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.duo{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.pray{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px)}
+#pform{display:grid;gap:14px}
+#pform label{display:grid;gap:6px;font-weight:500;font-size:15px}
+#pform input,#pform textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:24px}
+#pform textarea{resize:vertical}
+#pform input:focus-visible,#pform textarea:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.fbtns{display:flex;flex-wrap:wrap;gap:10px}
+.falt{display:grid;gap:10px;padding:14px;border:1px dashed var(--line);border-radius:12px}
+.falt p{margin:0}
+button.btn{border:0;font:inherit;font-weight:600;cursor:pointer}
+button.btn.alt{border:1px solid var(--line)}
+.ferr{margin:0;color:#b3261e;font-weight:500}
+.note{color:var(--muted);font-size:14px;margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:22px}
+.card p{margin:0;color:var(--muted);flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.note{font-size:13px;color:var(--muted)}
+footer{background:var(--navy);color:#dfe4f6;margin-top:24px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-between;padding-top:28px;padding-bottom:28px}
+footer b{color:#fff}
+footer a{color:#e8bd5c}
+/* viewer */
+dialog{border:0;padding:0;background:rgba(8,10,22,.95);width:100vw;height:100dvh;max-width:none;max-height:none;color:#fff}
+.vw{display:grid;grid-template-rows:auto 1fr auto auto;height:100%}
+.vw .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;gap:10px}
+.vw [hidden]{display:none!important}
+.vw video{max-width:100%;max-height:100%;margin:auto;display:block;border-radius:8px;background:#000}
+.vw img{max-width:100%;max-height:100%;object-fit:contain;margin:auto;display:block;border-radius:8px}
+.vw .stage{display:flex;min-height:0;padding:0 12px}
+.vw button{min-height:44px;min-width:44px;border-radius:10px;border:0;background:rgba(255,255,255,.15);color:#fff;font:600 15px Poppins,sans-serif;padding:0 14px;cursor:pointer}
+.vw .tip{text-align:center;font-size:13.5px;color:#c3c8de;padding:10px 14px 16px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.trio,.duo,.pray{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ev{grid-template-columns:76px minmax(0,1fr);gap:14px;padding:14px}.date .d{font-size:30px}.acts{gap:8px}.act{font-size:13px;min-height:88px}.album{grid-template-columns:minmax(0,1fr)}}
+
+#podcast{display:flex;flex-direction:column}
+#podcast [data-lang]:not([hidden]){display:flex;flex-direction:column;flex:1}
+#podcast .fbtns{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#podcast [data-lang]>.btn{margin-top:auto}
+#podcast .btn{display:flex;justify-content:center;align-items:center;text-align:center}
+.alinks{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px!important}
+.alinks a{color:var(--gold);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#pod .duo{grid-template-columns:minmax(0,1fr)}#pod .card{max-width:640px;margin:0 auto;width:100%}
+.ann article.go{cursor:pointer;transition:transform .15s,box-shadow .15s}
+.ann article.go:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(20,30,80,.12)}
+.ann article.go:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+html{scroll-behavior:smooth}
+</style></head><body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="#top"><img src="img/logo.png" alt=""><span><b>CHRIST IN US MINISTRY</b><small>FAITH • HOPE • LOVE</small></span></a>
+    <div class="lang" role="group" aria-label="Language / Langue"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><button data-l="en" aria-pressed="true">English</button><button data-l="fr" aria-pressed="false">Français</button></div>
+  </div>
+  <nav class="nav" aria-label="Sections">
+    <a href="#news" data-i="nNews">Announcements</a><a href="#events" data-i="nEvents">Events</a><a href="#devo" data-i="nDevo" id="navDevo">Devotional</a><a href="#pod">Podcast</a><a href="#photos" data-i="nPhotos">Photos</a><a href="#watch" data-i="nWatch">Watch</a><a href="#give" data-i="nGive">Give</a><a href="#prayer" data-i="nPrayer">Prayer</a>
+  </nav>
+
+  <section class="hero" id="top">
+    <div class="intro">
+      <div class="kicker" data-i="kicker">Welcome home</div>
+      <h1 data-i="title">Christ in you, the hope of glory.</h1>
+      <p class="verse" data-i="verseRef">Colossians 1:27</p>
+    </div>
+    <div class="feature">
+      <button class="heroimg" id="heroBtn" data-src="img/today_en.jpg"><img src="img/today_en.jpg" alt="" id="heroImg"></button>
+      <div class="today"><div class="tag" data-i="todayTag">Today</div><p data-i="todayText"></p></div>
+    </div>
+    <div class="side">
+      <div class="acts">
+        <a class="act main" href="https://youtube.com/@christinusministrytv5494" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15V9l5.2 3Z"/></svg><span data-i="aLive">Watch live</span></a>
+        <a class="act give" href="https://donorbox.org/offerings-tithes-donations" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-9.3-8.6C1 9 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 9 19.3 12.4 17 16.6 12 21 12 21Z"/></svg><span data-i="aGive">Give</span></a>
+        <a class="act" href="#prayer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 11h8M8 15h5"/><path d="M4 19.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7l-3 2.5Z"/></svg><span data-i="aPray">Prayer request</span></a>
+      </div>
+      <div class="visit">
+        <div class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>712 16th Street<br>Moline, IL 61265</span></div>
+        <div class="vbtns">
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=712+16th+Street+Moline+IL+61265" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 11 18-8-8 18-2-8Z"/></svg><span data-i="map">Get directions</span></a>
+          <a class="btn alt" href="tel:+13093179284"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><span>+1 (309) 317-9284</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section class="band" id="news">
+    <h2 data-i="newsTitle">Announcements</h2>
+    <div class="ann" id="annList"></div>
+  </section>
+
+  <section class="band" id="events">
+    <h2 data-i="evTitle">Upcoming events</h2>
+    <p class="lead" data-i="evLead">Join us in person in Moline, or follow online.</p>
+    <div class="events" id="evList"></div>
+  </section>
+
+  <section class="band" id="devo">
+    <h2 data-i="devoTitle">Daily devotional</h2>
+    <p class="lead" data-i="devoLead">Messages and flyers from the ministry. Tap one to see it full size.</p>
+    <div class="rail" id="rail"></div>
+  </section>
+
+  <section class="band" id="pod">
+    <div class="duo">
+      <div class="card" id="podcast"><h3 data-i="pcTitle">Podcast</h3>
+        <div data-lang="fr"><p>Écoutez gratuitement nos podcasts du lundi au samedi dans nos groupes WhatsApp et Telegram.</p><div class="fbtns"><a class="btn" href="https://chat.whatsapp.com/Cd2luzwYxRvDKACWgj2n1H" target="_blank" rel="noopener">WhatsApp</a><a class="btn alt" href="https://t.me/CHRISTINUSMINISTRY" target="_blank" rel="noopener">Telegram</a></div></div>
+        <div data-lang="en" hidden><p>Listen to our English podcast and daily devotionals on Meet Jesus Daily.</p><a class="btn" href="https://www.meetjesusdaily.org" target="_blank" rel="noopener">Visit Meet Jesus Daily</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="photos">
+    <h2 data-i="phTitle">Event photos</h2>
+    <p class="lead" data-i="phLead">After each event, find yourself and save your pictures.</p>
+    <div id="albums"></div>
+    <p class="how" data-i="phHow">How to save a photo: tap it to open it full size, then press and hold the picture and choose “Save”.</p>
+  </section>
+
+  <section class="band">
+    <div class="duo">
+      <div class="card" id="watch"><h3 data-i="wTitle">Videos &amp; Live</h3><p data-i="wText">Sunday services, teachings and live streams on our YouTube channel.</p><a class="btn" href="https://youtube.com/@christinusministrytv5494" target="_blank" rel="noopener" data-i="wBtn">Open YouTube</a></div>
+      <div class="card" id="give"><h3 data-i="gTitle">Give</h3><p data-i="gText">Offerings, tithes and donations. Thank you for supporting the work of God.</p><a class="btn give" href="https://donorbox.org/offerings-tithes-donations" target="_blank" rel="noopener" data-i="gBtn">Give online</a></div>
+    </div>
+  </section>
+
+  <section class="band" id="prayer">
+    <div class="pray">
+      <div>
+        <h2 data-i="pTitle">Prayer requests</h2>
+        <p class="lead" data-i="pText">Send us your prayer requests. We pray with you.</p>
+        <p class="note">+1 (309) 317-9284 · <span data-i="pCall">Call &amp; WhatsApp</span></p>
+      </div>
+      <form id="pform" novalidate>
+        <label><span data-i="fName">Your name (optional)</span><input id="pfName" autocomplete="name"></label>
+        <label><span data-i="fContact">Phone or email, if you want us to reach you (optional)</span><input id="pfContact"></label>
+        <label><span data-i="fReq">Your prayer request</span><textarea id="pfReq" rows="5" required></textarea></label>
+        <p class="ferr" id="pfErr" hidden data-i="fErr">Please write your prayer request first.</p>
+        <div class="fbtns">
+          <a class="btn" id="pfMail" href="https://mail.google.com/mail/?view=cm&to=christinushope@gmail.com" target="_blank" rel="noopener"><span data-i="fMail">Send by email</span></a>
+          <a class="btn alt" id="pfWa" href="https://wa.me/13093179284" target="_blank" rel="noopener"><span data-i="fWa">Send on WhatsApp</span></a>
+        </div>
+        <div class="falt" id="pfAlt">
+          <p data-i="fAlt">Using another email app? Copy your request and send it to <b>christinushope@gmail.com</b>.</p>
+          <div class="fbtns"><button type="button" class="btn alt" id="pfCopy"><span data-i="fCopy">Copy my request</span></button><span class="note" id="pfCopied" hidden data-i="fCopied">Copied!</span></div>
+        </div>
+        <p class="note" data-i="fHow">Your email or WhatsApp opens with your request already written — just press Send.</p>
+      </form>
+    </div>
+  </section>
+
+
+  <section class="band" style="padding-top:0">
+    <h2 data-i="jTitle">Stay connected</h2>
+    <p class="lead" data-i="jLead">Daily podcasts and updates in our groups.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <a class="btn" href="https://chat.whatsapp.com/Cd2luzwYxRvDKACWgj2n1H" target="_blank" rel="noopener" data-i="jWa">Join the WhatsApp group</a>
+      <a class="btn alt" href="https://t.me/CHRISTINUSMINISTRY" target="_blank" rel="noopener" data-i="jTg">Join on Telegram</a>
+    </div>
+  </section>
+</div>
+
+<footer><div class="wrap">
+  <div><b>Christ In Us Ministry</b><br><span data-i="fPastor">Rev. Pastor Jespere Hopeman</span></div>
+  <div>712 16th Street, Moline, IL 61265<br>+1 (309) 317-9284 · <a href="https://wa.me/13093179284" target="_blank" rel="noopener">WhatsApp</a></div>
+</div></footer>
+<button class="langfab" id="langfab" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span id="langfabt">Français</span></button>
+
+<dialog id="dlg" aria-label="Image"><div class="vw">
+  <div class="bar"><span id="dcap"></span><button id="dclose" data-i="close">Close ✕</button></div>
+  <div class="stage"><img id="dimg" alt=""><video id="dvid" controls playsinline preload="metadata" hidden></video></div>
+  <div class="audw" id="daudw" hidden><p>🎧 Écouter le podcast du jour</p><audio id="daud" controls preload="metadata"></audio></div>
+  <div class="tip" id="dtip"></div>
+</div></dialog>
+
+<script>{
+const T={
+ en:{ann:[['Current series','“Educating the Human Spirit”','Every Sunday in December, at 12:30 PM Central Time, USA.'],['Christmas','Christmas Celebration — December 25','Service 12:30 PM – 3:00 PM Central Time, USA, followed by a fellowship dinner.'],['Podcast','Meet Jesus Daily','Our English podcast and daily devotionals.',[['Visit meetjesusdaily.org','https://www.meetjesusdaily.org']]],['Photos & videos','Life at Christ In Us Ministry','See our services, outreaches and special events in pictures. Were you there? Find yourself and save your photos.',[['See the photos','#photos']]]],nEvents:'Events',nNews:'Announcements',nDevo:'Devotional',devoTitle:'Daily devotional',devoLead:'Messages and flyers from the ministry. Tap one to see it full size.',nPhotos:'Photos',nWatch:'Watch',nGive:'Give',nPrayer:'Prayer',kicker:'Welcome home',title:'Christ in you, the hope of glory.',verseRef:'Colossians 1:27',aLive:'Watch live',aGive:'Give',aPray:'Prayer request',thisWeek:'This week’s flyer — tap to enlarge',todayTag:'Today · Sunday, November 29',todayText:'Join today’s Sunday service as we finish the series “Educating the Human Mind: The Cuckoo in the Nest”, which will transport you to your next level of glory and productivity.',
+  evTitle:'Upcoming events',evLead:'Every Sunday: service 12:30 PM – 3:00 PM Central Time, USA, doors open at 12:00 PM. Join us at 712 16th Street, Moline, Illinois, or follow online.',map:'Get directions',newsTitle:'Announcements',newsLead:'The latest flyers from the ministry. Tap one to see it full size.',
+  phTitle:'Event photos',phLead:'After each event, find yourself and save your pictures.',phAlbum:'Thanksgiving Service 2026',phSoon:'Photos coming soon.',phHow:'How to save a photo: tap it to open it full size, then press and hold the picture and choose “Save”. Videos play right here; to get a copy of a video, ask us on WhatsApp.',nP:'photos',nV:'videos',vidTip:'Video — to get a copy, ask us on WhatsApp.',
+  wTitle:'Videos & Live',wText:'Sunday services, teachings and live streams on our YouTube channel.',wBtn:'Open YouTube',gTitle:'Give',gText:'Offerings, tithes and donations. Thank you for supporting the work of God.',gBtn:'Give online',
+  pTitle:'Prayer requests',pcTitle:'Podcast',fName:'Your name (optional)',fContact:'Phone or email, if you want us to reach you (optional)',fReq:'Your prayer request',fErr:'Please write your prayer request first.',fMail:'Send by email (Gmail)',fAlt:'Using another email app? Copy your request and send it to christinushope@gmail.com.',fGmail:'Open in Gmail',fCopy:'Copy my request',fTo:'Send it to:',fCopied:'Copied!',fWa:'Send on WhatsApp',fHow:'Gmail or WhatsApp opens with your request already written — just press Send.',subj:'Prayer request',lName:'Name',lContact:'Contact',pText:'Send us your prayer requests. We pray with you.',pBtn:'Send on WhatsApp',pCall:'Call & WhatsApp',jTitle:'Stay connected',jLead:'Daily podcasts and updates in our groups.',jWa:'Join the WhatsApp group',jTg:'Join on Telegram',
+  fPastor:'Rev. Pastor Jespere Hopeman',close:'Close ✕',saveTip:'Press and hold the image to save it.',tbc:'Time to be confirmed',dtbc:'Date to be confirmed',
+  months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+  ev:[{d:'2026-12-06',t:'Sunday Service',s:'Start of the new series “Educating the Human Spirit”',time:'12:30 PM – 3:00 PM Central Time, USA',doors:'Doors open at 12:00 PM'},
+      {d:'2026-12-25',t:'Christmas Celebration',s:'Service, followed by a fellowship dinner',time:'12:30 PM – 3:00 PM Central Time, USA',doors:'Doors open at 12:00 PM'},
+      {d:'2026-12-31',t:'New Year Celebration',s:'Crossover service into 2027',time:'Starts at 10:30 PM Central Time, USA'}],
+  fl:[['cor132','Word of the day — 1 Corinthians 13:2'],['bd20b','Sunday blessing — 2 Corinthians 13:13'],['bd20','Happy Sunday — Psalm 122:1'],['abd117','Word of the day — Obadiah 1:17'],['ps112','Word of the day — Psalm 1:1-2'],['jos18','Word of the day — Joshua 1:8'],['jac122','Word of the day — James 1:22-24'],['isa1027','Word of the day — Isaiah 10:27'],['th518','Word of the day — 1 Thessalonians 5:18'],['luc41','Word of the day — Luke 4:1'],['luc181b','Word of the day — Luke 18:1'],['mt44','Word of the day — Matthew 4:4'],['tim478','Word of the day — 1 Timothy 4:7-8'],['bd06','Happy Sunday — December 6'],['isa819','Daily message — Isaiah 8:19'],['isa634','Daily message — Isaiah 6:3-4'],['luc181','Daily message — Luke 18:1'],['isa336','Daily message — Isaiah 33:6'],['dec_en','Welcome to December — our month of the Spirit and of Appreciation'],['m2641','Daily message — Matthew 26:41'],['neh','Daily message — Nehemiah 1:5-6'],['prov','Daily message — Proverbs 22:29'],['ps150','Daily message — Psalm 150:6'],['ecc','Daily message — Ecclesiastes 11:4-6'],['fin','End of the series “The Cuckoo in the Nest”']]},
+ fr:{ann:[['Série en cours','« Éduquer l’esprit humain »','Chaque dimanche de décembre, au culte de 12 h 30 (heure du Centre, USA).'],['Noël','Célébration de Noël — 25 décembre','Culte de 12 h 30 à 15 h 00 (heure du Centre, USA), suivi d’un dîner fraternel.'],['Podcast quotidien','Une parole pour chaque jour','Tous les jours sauf le dimanche, dans nos groupes WhatsApp et Telegram.',[['WhatsApp','https://chat.whatsapp.com/Cd2luzwYxRvDKACWgj2n1H'],['Telegram','https://t.me/CHRISTINUSMINISTRY']]],['Photos & vidéos','La vie à Christ In Us Ministry','Découvrez en images nos cultes, nos évangélisations et nos événements. Vous y étiez ? Retrouvez-vous et enregistrez vos photos.',[['Voir les photos','#photos']]]],nEvents:'Événements',nNews:'Annonces',nDevo:'Message journalier',devoTitle:'Message journalier',devoLead:'Messages et flyers du ministère. Touchez-en un pour le voir en grand.',nPhotos:'Photos',nWatch:'Vidéos',nGive:'Dons',nPrayer:'Prière',kicker:'Bienvenue chez vous',title:'Christ en vous, l’espérance de la gloire.',verseRef:'Colossiens 1:27',aLive:'Voir le direct',aGive:'Donner',aPray:'Requête de prière',thisWeek:'Le flyer de la semaine — touchez pour agrandir',todayTag:'Aujourd’hui · dimanche 29 novembre',todayText:'Rejoignez-nous au culte de ce dimanche, où nous terminons la série « Éduquer la pensée humaine : le coucou dans le nid », qui vous transportera vers votre prochain niveau de gloire et de productivité.',
+  evTitle:'Prochains événements',evLead:'Chaque dimanche : culte de 12 h 30 à 15 h 00 (heure du Centre, USA), ouverture des portes à 12 h 00. Rejoignez-nous au 712 16th Street, à Moline, Illinois, ou suivez-nous en ligne.',map:'Obtenir l’itinéraire',newsTitle:'Annonces',newsLead:'Les derniers flyers du ministère. Touchez-en un pour le voir en grand.',
+  phTitle:'Photos des événements',phLead:'Après chaque événement, retrouvez-vous et enregistrez vos photos.',phAlbum:'Culte d’Action de Grâce 2026',phSoon:'Photos bientôt disponibles.',phHow:'Pour enregistrer une photo : touchez-la pour l’ouvrir en grand, puis appuyez longuement dessus et choisissez « Enregistrer ». Les vidéos se regardent ici ; pour en avoir une copie, demandez-nous sur WhatsApp.',nP:'photos',nV:'vidéos',vidTip:'Vidéo — pour en avoir une copie, demandez-nous sur WhatsApp.',
+  wTitle:'Vidéos & Direct',wText:'Cultes du dimanche, enseignements et directs sur notre chaîne YouTube.',wBtn:'Ouvrir YouTube',gTitle:'Donner',gText:'Offrandes, dîmes et dons. Merci de soutenir l’œuvre de Dieu.',gBtn:'Donner en ligne',
+  pTitle:'Requêtes de prière',pcTitle:'Podcast',fName:'Votre nom (facultatif)',fContact:'Téléphone ou e-mail, si vous souhaitez que nous vous contactions (facultatif)',fReq:'Votre requête de prière',fErr:'Veuillez d’abord écrire votre requête de prière.',fMail:'Envoyer par e-mail (Gmail)',fAlt:'Vous utilisez une autre messagerie ? Copiez votre requête et envoyez-la à christinushope@gmail.com.',fGmail:'Ouvrir dans Gmail',fCopy:'Copier ma requête',fTo:'Envoyez-la à :',fCopied:'Copié !',fWa:'Envoyer sur WhatsApp',fHow:'Gmail ou WhatsApp s’ouvre avec votre requête déjà écrite — il suffit d’appuyer sur Envoyer.',subj:'Requête de prière',lName:'Nom',lContact:'Contact',pText:'Envoyez-nous vos requêtes de prière. Nous prions avec vous.',pBtn:'Envoyer sur WhatsApp',pCall:'Appel & WhatsApp',jTitle:'Restez connectés',jLead:'Podcasts quotidiens et nouvelles dans nos groupes.',jWa:'Rejoindre le groupe WhatsApp',jTg:'Rejoindre sur Telegram',
+  fPastor:'Rév. Pasteur Jespere Hopeman',close:'Fermer ✕',saveTip:'Appuyez longuement sur l’image pour l’enregistrer.',tbc:'Heure à confirmer',dtbc:'Date à confirmer',
+  months:['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],days:['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'],
+  ev:[{d:'2026-12-06',t:'Culte du dimanche',s:'Début de la nouvelle série « Éduquer l’esprit humain »',time:'12 h 30 – 15 h 00 (heure du Centre, USA)',doors:'Ouverture des portes à 12 h 00'},
+      {d:'2026-12-25',t:'Célébration de Noël',s:'Culte, suivi d’un dîner fraternel',time:'12 h 30 – 15 h 00 (heure du Centre, USA)',doors:'Ouverture des portes à 12 h 00'},
+      {d:'2026-12-31',t:'Célébration du Nouvel An',s:'Culte de passage à 2027',time:'Début à 22 h 30 (heure du Centre, USA)'}],
+  fl:[['cor132','Parole du jour — 1 Corinthiens 13:2'],['bd20b','Bénédiction du dimanche — 2 Corinthiens 13:13'],['bd20','Bon dimanche — Psaume 122:1'],['abd117','Parole du jour — Abdias 1:17'],['ps112','Parole du jour — Psaume 1:1-2'],['jos18','Parole du jour — Josué 1:8'],['jac122','Parole du jour — Jacques 1:22-24'],['isa1027','Parole du jour — Ésaïe 10:27'],['th518','Parole du jour — 1 Thessaloniciens 5:18'],['luc41','Parole du jour — Luc 4:1'],['luc181b','Parole du jour — Luc 18:1'],['mt44','Parole du jour — Matthieu 4:4'],['tim478','Parole du jour — 1 Timothée 4:7-8'],['bd06','Bon dimanche — 6 décembre'],['isa819','Parole du jour — Ésaïe 8:19'],['isa634','Message journalier — Ésaïe 6:3-4'],['luc181','Message journalier — Luc 18:1'],['isa336','Message journalier — Ésaïe 33:6'],['dec','Bienvenue en décembre — notre mois de l’Esprit et de Reconnaissance'],['m2641','Message journalier — Matthieu 26:41'],['neh','Message journalier — Néhémie 1:5-6'],['prov','Message journalier — Proverbes 22:29'],['ps150','Message journalier — Psaume 150:6'],['ecc','Message journalier — Ecclésiaste 11:4-6'],['fin','Fin de la série « Le coucou dans le nid »']]}};
+let lang='en';try{const s=localStorage.getItem('ciumLang');if(s==='fr'||s==='en')lang=s;else{const p=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();if(p.startsWith('fr'))lang='fr'}}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AL=[
+ {t:['Thanksgiving 2026','Action de Grâce 2026'],w:['Thursday, November 26','Jeudi 26 novembre'],sec:[
+   [['Fellowship meal','Repas fraternel'],[['p','t1'],['p','t2']]]]},
+ {t:['Service Highlights','Moments de culte'],w:['Preaching, prayer & worship','Prédication, prière et adoration'],sec:[
+   [['Preaching & prayer','Prédication et prière'],[['p','x1'],['p','x2']]],
+   [['Worship','Adoration'],[['p','x3']]]]},
+ {t:['Fall Street Outreach','Évangélisation de rue d’automne'],w:['Fall 2026 · Food, clothes, praise & prayer','Automne 2026 · Nourriture, vêtements, louange et prière'],sec:[
+   [['Praise & preaching','Louange et prédication'],[['v','v7'],['v','v8'],['v','v9'],['v','v10']]],
+   [['Prayer & conversations','Prière et échanges'],[['p','f1'],['p','f2'],['p','f3']]]]},
+ {t:['Door-to-Door Evangelism — Togo','Évangélisation de porte à porte — Togo'],w:['Sharing the Gospel in Togo','Partager l’Évangile au Togo'],sec:[
+   [['Videos','Vidéos'],[['v','v11'],['v','v12']]]]},
+ {t:['Sunday Message','Message du dimanche'],w:['Rev. Pastor Jespere Hopeman · September 2026','Rév. Pasteur Jespere Hopeman · septembre 2026'],sec:[
+   [['Video','Vidéo'],[['v','v6']]]]},
+ {t:['Chicago Outing','Sortie à Chicago'],w:['August 2026','Août 2026'],sec:[
+   [['Group photos','Photos de groupe'],[['p','g1'],['p','g2'],['p','g3']]],
+   [['At the Bean','Au « Bean »'],[['p','b1'],['p','b2'],['p','b3'],['p','b4'],['v','v4'],['v','v5']]],
+   [['On the lake','Sur le lac'],[['p','l1'],['v','v1'],['v','v2'],['v','v3']]],
+   [['Color Factory','Color Factory'],[['p','c1'],['p','c2']]],
+   [['Making History store','Boutique Making History'],[['p','s1'],['p','s2'],['p','s3'],['p','s4']]]]},
+ {t:['Women’s Day 2026','Journée de la femme 2026'],w:['Service, praise & fellowship meal','Culte, louange et repas fraternel'],sec:[
+   [['The service','Le culte'],[['p','w1'],['p','w2'],['p','w3']]],
+   [['Praise & dance','Louange et danse'],[['v','v13']]],
+   [['Special presentation','Présentation spéciale'],[['p','w11'],['p','w12']]],
+   [['Fellowship meal','Repas fraternel'],[['p','w14'],['p','w4'],['p','w10'],['p','w15'],['p','w5'],['p','w6'],['p','w7'],['p','w8'],['p','w9']]],
+   [['Group photos','Photos de groupe'],[['p','w13']]]]},
+ {t:['Summer Community Outreach','Action communautaire d’été'],w:['July 2026 · Longview Park','Juillet 2026 · Longview Park'],sec:[
+   [['Setting up & praise','Installation et louange'],[['p','o1'],['p','o2']]],
+   [['Giving food & clothes','Distribution de nourriture et de vêtements'],[['p','o3'],['p','o4'],['p','o5'],['p','o6']]],
+   [['Prayer','Prière'],[['p','o7'],['p','o8'],['p','o9']]]]}];
+const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+const CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>';
+let openAlb=new Set([0]);
+function renderAlbums(){
+  const L=T[lang],k=lang==='fr'?1:0;
+  document.getElementById('albums').innerHTML=AL.map((a,i)=>{
+    if(a.soon)return `<div class="alb"><div style="display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;padding:14px"><div class="ph"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-7 8"/></svg></div><div><h3 style="font-size:20px;margin:0 0 2px">${esc(a.t[k])}</h3><p style="margin:0;color:var(--muted)">${esc(a.w[k])} · ${esc(L.phSoon)}</p></div></div></div>`;
+    const all=a.sec.flatMap(x=>x[1]);const np=all.filter(x=>x[0]==='p').length,nv=all.length-np;
+    const cnt=[np?np+' '+(np>1?L.nP:L.nP.slice(0,-1)):'',nv?nv+' '+(nv>1?L.nV:L.nV.slice(0,-1)):''].filter(Boolean).join(' · ');
+    const cov=all.find(x=>x[0]==='p')||all[0];const cimg=cov[0]==='p'?`ph/${cov[1]}_t.jpg`:`ph/${cov[1]}_p.jpg`;
+    const body=a.sec.map(([h,items])=>`<h4>${esc(h[k])}</h4><div class="grid">${items.map(([ty,id])=>ty==='p'
+      ?`<button class="tile" data-src="ph/${id}.jpg" data-c="${esc(a.t[k]+' — '+h[k])}"><img loading="lazy" src="ph/${id}_t.jpg" alt=""></button>`
+      :`<button class="tile" data-vid="ph/${id}.mp4" data-poster="ph/${id}_p.jpg" data-c="${esc(a.t[k]+' — '+h[k])}"><img loading="lazy" src="ph/${id}_p.jpg" alt=""><span class="play">${PLAY}${esc(L.nV==='videos'?'Video':'Vidéo')}</span></button>`).join('')}</div>`).join('');
+    return `<details class="alb" data-a="${i}"${openAlb.has(i)?' open':''}><summary><img src="${cimg}" alt=""><div><h3>${esc(a.t[k])}</h3><p>${esc(a.w[k])}</p><p>${cnt}</p></div>${CHEV}</summary><div class="body">${body}</div></details>`}).join('');
+}
+function updForm(){const L=T[lang],n=document.getElementById('pfName').value.trim(),c=document.getElementById('pfContact').value.trim(),r=document.getElementById('pfReq').value.trim();
+  const body=(n?L.lName+': '+n+'\n':'')+(c?L.lContact+': '+c+'\n':'')+(n||c?'\n':'')+r;
+  document.getElementById('pfMail').href='https://mail.google.com/mail/?view=cm&to=christinushope@gmail.com&su='+encodeURIComponent(L.subj+(n?' — '+n:''))+'&body='+encodeURIComponent(body);
+  window._pfText=body;
+  document.getElementById('pfWa').href='https://wa.me/13093179284?text='+encodeURIComponent(L.subj+'\n'+body)}
+const TODAY=(()=>{try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}})();
+/* Scheduled content: each item shows from its date (Chicago time) */
+const HERO=[
+ {from:'2026-11-29',img:{en:'today_en',fr:'today_fr'},tag:['Today · Sunday, November 29','Aujourd’hui · dimanche 29 novembre'],text:null},
+ {from:'2026-12-01',img:{en:'dec169_en',fr:'dec169'},tag:['Welcome to December','Bienvenue en décembre'],text:['December is our month of the Spirit and of Appreciation. Join us every Sunday, 12:30 PM – 3:00 PM Central Time, USA (doors open at 12:00 PM).','Décembre est notre mois de l’Esprit et de Reconnaissance. Rejoignez-nous chaque dimanche, de 12 h 30 à 15 h 00 (heure du Centre, USA) (ouverture des portes à 12 h 00).']}
+];
+const AUD={};
+const FLDATE={cor132:'2026-12-21',bd20b:'2026-12-20',bd20:'2026-12-20',abd117:'2026-12-19',ps112:'2026-12-18',jos18:'2026-12-17',jac122:'2026-12-16',isa1027:'2026-12-14',th518:'2026-12-11',luc41:'2026-12-10',luc181b:'2026-12-09',mt44:'2026-12-08',tim478:'2026-12-07',bd06:'2026-12-06',isa819:'2026-12-05',isa634:'2026-12-04',luc181:'2026-12-03',isa336:'2026-12-02',dec:'2026-12-01',dec_en:'2026-12-01',m2641:'2026-11-30'};
+function heroNow(){let h=HERO[0];for(const x of HERO)if(x.from<=TODAY)h=x;return h}
+function render(){
+  const L=T[lang];document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i]').forEach(el=>{const v=L[el.dataset.i];if(v!==undefined)el.textContent=v});
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  const nx=(()=>{const [y,m,d]=TODAY.split('-').map(Number);const t=new Date(Date.UTC(y,m-1,d));t.setUTCDate(t.getUTCDate()+((7-t.getUTCDay())%7));return t.toISOString().slice(0,10)})();
+  let evs=L.ev.filter(e=>e.d>=TODAY);
+  if(!evs.some(e=>e.d===nx)){const en=lang==='en';evs.push({d:nx,t:en?'Sunday Service':'Culte du dimanche',s:nx<='2026-12-27'?(en?'Series “Educating the Human Spirit”':'Série « Éduquer l’esprit humain »'):'',time:en?'12:30 PM – 3:00 PM Central Time, USA':'12 h 30 – 15 h 00 (heure du Centre, USA)',doors:en?'Doors open at 12:00 PM':'Ouverture des portes à 12 h 00'})}
+  evs.sort((a,b)=>a.d.localeCompare(b.d));
+  document.getElementById('evList').innerHTML=evs.map(e=>{
+    let box;
+    if(e.d){const dt=new Date(e.d+'T12:00:00');box=`<div class="date"><div class="m">${esc(L.months[dt.getMonth()])}</div><div class="d">${dt.getDate()}</div><div class="w">${esc(L.days[dt.getDay()])}</div></div>`}
+    else box=`<div class="date"><div class="m">${esc(L.months[11])}</div><div class="d">?</div><div class="w">2026</div></div>`;
+    const time=(e.time?`<p class="t">${esc(e.time)}</p>`:`<p><span class="tbc">${esc(L.tbc)}</span></p>`)+(e.doors?`<p>${esc(e.doors)}</p>`:'');
+    const dtbc=e.d?'':`<p><span class="tbc">${esc(L.dtbc)}</span></p>`;
+    return `<article class="ev">${box}<div><h3>${esc(e.t)}</h3><p>${esc(e.s)}</p>${time}${dtbc}</div></article>`}).join('');
+  renderAlbums();
+  document.querySelectorAll('[data-lang]').forEach(e=>e.hidden=e.dataset.lang!==lang);
+  document.getElementById('devo').hidden=lang==='en';document.getElementById('navDevo').hidden=lang==='en';
+  document.getElementById('langfabt').textContent=lang==='en'?'Français':'English';document.getElementById('langfab').setAttribute('aria-label',lang==='en'?'Passer en français':'Switch to English');
+  const H=heroNow(),k2=lang==='fr'?1:0,hi='img/'+H.img[lang]+'.jpg';document.getElementById('heroImg').src=hi;const hb=document.getElementById('heroBtn');hb.dataset.src=hi;hb.classList.toggle('portrait',!!H.portrait);
+  document.querySelector('[data-i=todayTag]').textContent=H.tag[k2];document.querySelector('[data-i=todayText]').textContent=H.text?H.text[k2]:L.todayText;updForm();
+  document.getElementById('annList').innerHTML=L.ann.map(([k,h,p,ln])=>`<article${ln&&ln.length===1?` class="go" data-go="${ln[0][1]}" tabindex="0" role="link"`:''}><p class="k">${esc(k)}</p><h3>${esc(h)}</h3><p>${esc(p)}</p>${ln?`<p class="alinks">${ln.map(([t,u])=>u[0]==='#'?`<a href="${u}">${esc(t)} →</a>`:`<a href="${u}" target="_blank" rel="noopener">${esc(t)} →</a>`).join('')}</p>`:''}</article>`).join('');
+  document.getElementById('rail').innerHTML=L.fl.filter(([k])=>(FLDATE[k]||'')<=TODAY).map(([k,c])=>`<div class="fcell"><button class="flyer" data-src="img/${k}.jpg" data-c="${esc(c)}"${lang==='fr'&&AUD[k]?` data-aud="${AUD[k]}"`:''}><img loading="lazy" src="img/${k}.jpg" alt=""><span>${esc(c)}</span></button>${lang==='fr'&&AUD[k]?`<button type="button" class="flisten" data-k="${k}"><i>▶</i>Écouter le podcast</button>`:''}</div>`).join('');
+}
+const goTo=a=>{const u=a.dataset.go;if(u[0]==='#')document.querySelector(u).scrollIntoView({behavior:'smooth'});else{const l=a.querySelector('.alinks a');if(l)l.click()}};
+document.getElementById('annList').addEventListener('click',e=>{const a=e.target.closest('article.go');if(!a||e.target.closest('.alinks a'))return;e.preventDefault();goTo(a)});
+document.getElementById('annList').addEventListener('keydown',e=>{const a=e.target.closest('article.go');if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goTo(a)}});
+document.getElementById('langfab').addEventListener('click',()=>{lang=lang==='en'?'fr':'en';try{localStorage.setItem('ciumLang',lang)}catch(err){}render();window.scrollTo({top:0,behavior:'smooth'})});
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('ciumLang',lang)}catch(err){}render()});
+const dlg=document.getElementById('dlg');
+document.getElementById('pform').addEventListener('input',()=>{updForm();document.getElementById('pfErr').hidden=true});
+document.getElementById('pform').addEventListener('submit',e=>e.preventDefault());
+['pfMail','pfWa'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{if(!document.getElementById('pfReq').value.trim()){e.preventDefault();document.getElementById('pfErr').hidden=false;document.getElementById('pfReq').focus();return}
+}));
+document.getElementById('pfCopy').addEventListener('click',async()=>{const t='christinushope@gmail.com\n\n'+(window._pfText||'');let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(err){}
+  if(!ok){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy')}catch(err){}ta.remove()}
+  document.getElementById('pfCopied').hidden=!ok});
+const daud=document.getElementById('daud'),daudw=document.getElementById('daudw'),dimg=document.getElementById('dimg'),dvid=document.getElementById('dvid'),dtip=document.getElementById('dtip');
+document.getElementById('albums').addEventListener('toggle',e=>{const d=e.target;if(!d.dataset)return;const i=+d.dataset.a;d.open?openAlb.add(i):openAlb.delete(i)},true);
+document.addEventListener('click',e=>{const f=e.target.closest('.flyer,.heroimg,.tile');if(!f)return;
+  if(f.dataset.vid){dimg.hidden=true;dimg.removeAttribute('src');dvid.hidden=false;dvid.poster=f.dataset.poster;dvid.src=f.dataset.vid;dtip.textContent=T[lang].vidTip}
+  else{dvid.pause();dvid.hidden=true;dvid.removeAttribute('src');dimg.hidden=false;dimg.src=f.dataset.src;dtip.textContent=T[lang].saveTip}
+  daud.pause();if(f.dataset.aud){if(daud.getAttribute('src')!==f.dataset.aud)daud.src=f.dataset.aud;daudw.hidden=false}else{daud.removeAttribute('src');daudw.hidden=true}
+  document.getElementById('dcap').textContent=f.dataset.c||T[lang].fl[0][1];dlg.showModal();if(f.dataset.vid)dvid.play().catch(()=>{})});
+document.getElementById('dclose').onclick=()=>dlg.close();
+dlg.addEventListener('close',()=>{dvid.pause();daud.pause()});
+function playLatest(){const ks=Object.keys(AUD).filter(k=>(FLDATE[k]||'')<=TODAY).sort((a,b)=>FLDATE[b].localeCompare(FLDATE[a]));
+  const b=ks.length&&document.querySelector('#rail .flyer[data-src="img/'+ks[0]+'.jpg"]');if(b){b.click();daud.play().catch(()=>{})}else document.getElementById('pod').scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',e=>{const l=e.target.closest('.flisten');if(!l)return;const b=l.parentNode.querySelector('.flyer');if(b){b.click();daud.play().catch(()=>{})}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#listen"]');if(!a)return;e.preventDefault();e.stopPropagation();playLatest()},true);
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+render();
+}</script>
+</body></html>
