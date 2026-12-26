@@ -172,6 +172,43 @@ dialog{border:0;padding:0;background:rgba(8,10,22,.95);width:100vw;height:100dvh
 .ann article.go:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(20,30,80,.12)}
 .ann article.go:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 html{scroll-behavior:smooth}
+
+/* theme of the year */
+.theme{grid-column:1/-1;background:linear-gradient(135deg,#13236a,#0a1238);color:#fff;border-radius:18px;padding:clamp(18px,3vw,30px) clamp(18px,4vw,40px);text-align:center;border:1px solid rgba(232,189,92,.55);box-shadow:0 12px 30px rgba(10,18,56,.25)}
+.theme .tl{display:inline-block;background:#e8bd5c;color:#13236a;font:700 12.5px Poppins,sans-serif;letter-spacing:.1em;padding:6px 14px;border-radius:999px}
+.theme h2{font:700 clamp(28px,4.6vw,48px)/1.15 Lora,Georgia,serif;color:#ffe296;margin:12px 0 10px}
+.theme blockquote{margin:0 auto;max-width:60ch;font:italic 500 clamp(15px,1.8vw,18px)/1.55 Lora,Georgia,serif;color:#dfe4f6}
+.theme .tr{margin:10px 0 0;font:700 13px Poppins,sans-serif;letter-spacing:.06em;color:#e8bd5c}
+/* banner slider */
+.slider{position:relative}
+.strack{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px;overscroll-behavior-x:contain}
+.strack::-webkit-scrollbar{display:none}
+.strack .heroimg{flex:0 0 100%;scroll-snap-align:center}
+.sarr{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:999px;border:0;background:rgba(255,255,255,.9);color:#18234d;font:600 28px/1 Poppins,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.sarr.prev{left:12px}.sarr.next{right:12px}
+@media(hover:none){.sarr{display:none}}
+.sdots{display:flex;justify-content:center;gap:4px;margin-top:8px}
+.sdots button{all:unset;cursor:pointer;width:28px;height:28px;display:grid;place-items:center}
+.sdots button::before{content:"";width:10px;height:10px;border-radius:999px;background:var(--line);transition:width .2s}
+.sdots button[aria-current=true]::before{background:var(--gold);width:26px}
+.sdots button:focus-visible{outline:3px solid var(--gold);border-radius:999px}
+/* videos */
+.vfeat{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0d1124;box-shadow:0 12px 30px rgba(20,30,80,.2)}
+.vfeat iframe,.vfeat video,.vfeat .vplay img{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vfeat .vplay img{object-fit:cover}
+.vfeat video{background:#000}
+.vplay{all:unset;cursor:pointer;position:absolute;inset:0}
+.pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:999px;background:rgba(24,35,77,.92);color:#e8bd5c;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.pbtn svg{width:32px;height:32px;margin-left:5px}
+.vplay:focus-visible .pbtn{outline:3px solid #e8bd5c;outline-offset:3px}
+.vcap{font:600 20px/1.3 Lora,Georgia,serif;margin:14px 0 2px}
+.vrail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(180px,230px);gap:14px;overflow-x:auto;padding:12px 2px 6px;scroll-snap-type:x proximity}
+.vcard{all:unset;cursor:pointer;display:block;scroll-snap-align:start}
+.vcard .th{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--line)}
+.vcard .th img{width:100%;height:100%;object-fit:cover;display:block}
+.vcard .th i{position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:999px;background:rgba(24,35,77,.9);color:#e8bd5c;display:grid;place-items:center;font-style:normal;font-size:13px}
+.vcard span{display:block;font-size:14px;line-height:1.35;margin-top:7px;color:var(--ink)}
+.vcard[aria-current=true] .th{outline:3px solid var(--gold);outline-offset:2px}
 </style></head><body>
 <div class="wrap">
   <div class="top">
@@ -179,18 +216,20 @@ html{scroll-behavior:smooth}
     <div class="lang" role="group" aria-label="Language / Langue"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><button data-l="en" aria-pressed="true">English</button><button data-l="fr" aria-pressed="false">Français</button></div>
   </div>
   <nav class="nav" aria-label="Sections">
-    <a href="#news" data-i="nNews">Announcements</a><a href="#events" data-i="nEvents">Events</a><a href="#devo" data-i="nDevo" id="navDevo">Devotional</a><a href="#pod">Podcast</a><a href="#photos" data-i="nPhotos">Photos</a><a href="#watch" data-i="nWatch">Watch</a><a href="#give" data-i="nGive">Give</a><a href="#prayer" data-i="nPrayer">Prayer</a>
+    <a href="#news" data-i="nNews">Announcements</a><a href="#videos" data-i="nVideos" id="navVid">Videos</a><a href="#events" data-i="nEvents">Events</a><a href="#devo" data-i="nDevo" id="navDevo">Devotional</a><a href="#pod">Podcast</a><a href="#photos" data-i="nPhotos">Photos</a><a href="#watch" data-i="nWatch">Watch</a><a href="#give" data-i="nGive">Give</a><a href="#prayer" data-i="nPrayer">Prayer</a>
   </nav>
 
   <section class="hero" id="top">
+    <div class="theme" id="theme" hidden></div>
     <div class="intro">
       <div class="kicker" data-i="kicker">Welcome home</div>
       <h1 data-i="title">Christ in you, the hope of glory.</h1>
       <p class="verse" data-i="verseRef">Colossians 1:27</p>
     </div>
     <div class="feature">
-      <button class="heroimg" id="heroBtn" data-src="img/today_en.jpg"><img src="img/today_en.jpg" alt="" id="heroImg"></button>
-      <div class="today"><div class="tag" data-i="todayTag">Today</div><p data-i="todayText"></p></div>
+      <div class="slider"><div class="strack" id="strack"></div><button class="sarr prev" id="sPrev" type="button" aria-label="‹">‹</button><button class="sarr next" id="sNext" type="button" aria-label="›">›</button></div>
+      <div class="sdots" id="sdots"></div>
+      <div class="today"><div class="tag" id="sTag"></div><p id="sText"></p></div>
     </div>
     <div class="side">
       <div class="acts">
@@ -206,6 +245,13 @@ html{scroll-behavior:smooth}
         </div>
       </div>
     </div>
+  </section>
+  <section class="band" id="videos" hidden>
+    <h2 data-i="vTitle">Videos</h2>
+    <p class="lead" data-i="vLead"></p>
+    <div class="vfeat" id="vFeat"></div>
+    <h3 class="vcap" id="vCap"></h3>
+    <div class="vrail" id="vRail"></div>
   </section>
 </div>
 
@@ -301,7 +347,7 @@ html{scroll-behavior:smooth}
 
 <script>{
 const T={
- en:{ann:[['Current series','“Educating the Human Spirit”','Every Sunday in December, at 12:30 PM Central Time, USA.'],['Crossover Night','Crossover Night — Thursday, December 31','Let’s take time to pray before we enter the new year. Intense prayer vigil at the church from 9:30 PM. Doors open at 9:00 PM (or earlier on request) for anyone who wants to spend time in God’s presence and reflect on their year and their life. We go live at 10:30 PM Central Time, USA. Please clear your schedules to spend the end of the year in God’s presence. Happy New Year 2027 to everyone!'],['Podcast','Meet Jesus Daily','Our English podcast and daily devotionals.',[['Visit meetjesusdaily.org','https://www.meetjesusdaily.org']]],['Photos & videos','Life at Christ In Us Ministry','See our services, outreaches and special events in pictures. Were you there? Find yourself and save your photos.',[['See the photos','#photos']]]],nEvents:'Events',nNews:'Announcements',nDevo:'Devotional',devoTitle:'Daily devotional',devoLead:'Messages and flyers from the ministry. Tap one to see it full size.',nPhotos:'Photos',nWatch:'Watch',nGive:'Give',nPrayer:'Prayer',kicker:'Welcome home',title:'Christ in you, the hope of glory.',verseRef:'Colossians 1:27',aLive:'Watch live',aGive:'Give',aPray:'Prayer request',thisWeek:'This week’s flyer — tap to enlarge',todayTag:'Today · Sunday, November 29',todayText:'Join today’s Sunday service as we finish the series “Educating the Human Mind: The Cuckoo in the Nest”, which will transport you to your next level of glory and productivity.',
+ en:{ann:[['Current series','“Educating the Human Spirit”','Every Sunday in December, at 12:30 PM Central Time, USA.'],['Crossover Night','Crossover Night — Thursday, December 31','Let’s take time to pray before we enter the new year. Intense prayer vigil at the church from 9:30 PM. Doors open at 9:00 PM (or earlier on request) for anyone who wants to spend time in God’s presence and reflect on their year and their life. We go live at 10:30 PM Central Time, USA. Please clear your schedules to spend the end of the year in God’s presence. Happy New Year 2027 to everyone!'],['Podcast','Meet Jesus Daily','Our English podcast and daily devotionals.',[['Visit meetjesusdaily.org','https://www.meetjesusdaily.org']]],['Photos & videos','Life at Christ In Us Ministry','See our services, outreaches and special events in pictures. Were you there? Find yourself and save your photos.',[['See the photos','#photos']]]],nEvents:'Events',nVideos:'Videos',vTitle:'Videos',vLead:'Welcome messages, news and highlights from Christ In Us Ministry.',vPlay:'Play the video',nNews:'Announcements',nDevo:'Devotional',devoTitle:'Daily devotional',devoLead:'Messages and flyers from the ministry. Tap one to see it full size.',nPhotos:'Photos',nWatch:'Watch',nGive:'Give',nPrayer:'Prayer',kicker:'Welcome home',title:'Christ in you, the hope of glory.',verseRef:'Colossians 1:27',aLive:'Watch live',aGive:'Give',aPray:'Prayer request',thisWeek:'This week’s flyer — tap to enlarge',todayTag:'Today · Sunday, November 29',todayText:'Join today’s Sunday service as we finish the series “Educating the Human Mind: The Cuckoo in the Nest”, which will transport you to your next level of glory and productivity.',
   evTitle:'Upcoming events',evLead:'Every Sunday: service 12:30 PM – 3:00 PM Central Time, USA, doors open at 12:00 PM. Join us at 712 16th Street, Moline, Illinois, or follow online.',map:'Get directions',newsTitle:'Announcements',newsLead:'The latest flyers from the ministry. Tap one to see it full size.',
   phTitle:'Event photos',phLead:'After each event, find yourself and save your pictures.',phAlbum:'Thanksgiving Service 2026',phSoon:'Photos coming soon.',phHow:'How to save a photo: tap it to open it full size, then press and hold the picture and choose “Save”. Videos play right here; to get a copy of a video, ask us on WhatsApp.',nP:'photos',nV:'videos',vidTip:'Video — to get a copy, ask us on WhatsApp.',
   wTitle:'Videos & Live',wText:'Sunday services, teachings and live streams on our YouTube channel.',wBtn:'Open YouTube',gTitle:'Give',gText:'Offerings, tithes and donations. Thank you for supporting the work of God.',gBtn:'Give online',
@@ -311,8 +357,8 @@ const T={
   ev:[{d:'2026-12-06',t:'Sunday Service',s:'Start of the new series “Educating the Human Spirit”',time:'12:30 PM – 3:00 PM Central Time, USA',doors:'Doors open at 12:00 PM'},
       {d:'2026-12-25',t:'Christmas Celebration',s:'Service, followed by a fellowship dinner',time:'12:30 PM – 3:00 PM Central Time, USA',doors:'Doors open at 12:00 PM'},
       {d:'2026-12-31',t:'Crossover Night',s:'Prayer vigil at the church from 9:30 PM · Live from 10:30 PM',time:'9:30 PM – 1:00 AM Central Time, USA',doors:'Doors open at 9:00 PM'}],
-  fl:[['cross31','Crossover Night — December 31'],['luc214','Word of the day — Luke 2:14'],['xmas25','Merry Christmas — Luke 2:11'],['mat123','Word of the day — Matthew 1:23'],['rom58','Word of the day — Romans 5:8'],['gal522','Word of the day — Galatians 5:22'],['cor132','Word of the day — 1 Corinthians 13:2'],['bd20b','Sunday blessing — 2 Corinthians 13:13'],['bd20','Happy Sunday — Psalm 122:1'],['abd117','Word of the day — Obadiah 1:17'],['ps112','Word of the day — Psalm 1:1-2'],['jos18','Word of the day — Joshua 1:8'],['jac122','Word of the day — James 1:22-24'],['isa1027','Word of the day — Isaiah 10:27'],['th518','Word of the day — 1 Thessalonians 5:18'],['luc41','Word of the day — Luke 4:1'],['luc181b','Word of the day — Luke 18:1'],['mt44','Word of the day — Matthew 4:4'],['tim478','Word of the day — 1 Timothy 4:7-8'],['bd06','Happy Sunday — December 6'],['isa819','Daily message — Isaiah 8:19'],['isa634','Daily message — Isaiah 6:3-4'],['luc181','Daily message — Luke 18:1'],['isa336','Daily message — Isaiah 33:6'],['dec_en','Welcome to December — our month of the Spirit and of Appreciation'],['m2641','Daily message — Matthew 26:41'],['neh','Daily message — Nehemiah 1:5-6'],['prov','Daily message — Proverbs 22:29'],['ps150','Daily message — Psalm 150:6'],['ecc','Daily message — Ecclesiastes 11:4-6'],['fin','End of the series “The Cuckoo in the Nest”']]},
- fr:{ann:[['Série en cours','« Éduquer l’esprit humain »','Chaque dimanche de décembre, au culte de 12 h 30 (heure du Centre, USA).'],['Nuit de la traversée','Nuit de la traversée — jeudi 31 décembre','Prenons le temps de prier avant d’entrer dans la nouvelle année. Veillée de prière intense à l’église dès 21 h 30. Les portes seront ouvertes dès 21 h 00 (ou avant, sur demande) pour ceux qui veulent passer du temps dans la présence de Dieu et méditer sur leur année et leur vie. Nous serons en direct à 22 h 30 (heure du Centre, USA). Dégagez vos emplois du temps pour passer le reste de l’année dans la présence de Dieu. Bonne et heureuse année 2027 à tout le monde !'],['Podcast quotidien','Une parole pour chaque jour','Tous les jours sauf le dimanche, dans nos groupes WhatsApp et Telegram.',[['WhatsApp','https://chat.whatsapp.com/Cd2luzwYxRvDKACWgj2n1H'],['Telegram','https://t.me/CHRISTINUSMINISTRY']]],['Photos & vidéos','La vie à Christ In Us Ministry','Découvrez en images nos cultes, nos évangélisations et nos événements. Vous y étiez ? Retrouvez-vous et enregistrez vos photos.',[['Voir les photos','#photos']]]],nEvents:'Événements',nNews:'Annonces',nDevo:'Message journalier',devoTitle:'Message journalier',devoLead:'Messages et flyers du ministère. Touchez-en un pour le voir en grand.',nPhotos:'Photos',nWatch:'Vidéos',nGive:'Dons',nPrayer:'Prière',kicker:'Bienvenue chez vous',title:'Christ en vous, l’espérance de la gloire.',verseRef:'Colossiens 1:27',aLive:'Voir le direct',aGive:'Donner',aPray:'Requête de prière',thisWeek:'Le flyer de la semaine — touchez pour agrandir',todayTag:'Aujourd’hui · dimanche 29 novembre',todayText:'Rejoignez-nous au culte de ce dimanche, où nous terminons la série « Éduquer la pensée humaine : le coucou dans le nid », qui vous transportera vers votre prochain niveau de gloire et de productivité.',
+  fl:[['luc214','Word of the day — Luke 2:14'],['xmas25','Merry Christmas — Luke 2:11'],['mat123','Word of the day — Matthew 1:23'],['rom58','Word of the day — Romans 5:8'],['gal522','Word of the day — Galatians 5:22'],['cor132','Word of the day — 1 Corinthians 13:2'],['bd20b','Sunday blessing — 2 Corinthians 13:13'],['bd20','Happy Sunday — Psalm 122:1'],['abd117','Word of the day — Obadiah 1:17'],['ps112','Word of the day — Psalm 1:1-2'],['jos18','Word of the day — Joshua 1:8'],['jac122','Word of the day — James 1:22-24'],['isa1027','Word of the day — Isaiah 10:27'],['th518','Word of the day — 1 Thessalonians 5:18'],['luc41','Word of the day — Luke 4:1'],['luc181b','Word of the day — Luke 18:1'],['mt44','Word of the day — Matthew 4:4'],['tim478','Word of the day — 1 Timothy 4:7-8'],['bd06','Happy Sunday — December 6'],['isa819','Daily message — Isaiah 8:19'],['isa634','Daily message — Isaiah 6:3-4'],['luc181','Daily message — Luke 18:1'],['isa336','Daily message — Isaiah 33:6'],['dec_en','Welcome to December — our month of the Spirit and of Appreciation'],['m2641','Daily message — Matthew 26:41'],['neh','Daily message — Nehemiah 1:5-6'],['prov','Daily message — Proverbs 22:29'],['ps150','Daily message — Psalm 150:6'],['ecc','Daily message — Ecclesiastes 11:4-6'],['fin','End of the series “The Cuckoo in the Nest”']]},
+ fr:{ann:[['Série en cours','« Éduquer l’esprit humain »','Chaque dimanche de décembre, au culte de 12 h 30 (heure du Centre, USA).'],['Nuit de la traversée','Nuit de la traversée — jeudi 31 décembre','Prenons le temps de prier avant d’entrer dans la nouvelle année. Veillée de prière intense à l’église dès 21 h 30. Les portes seront ouvertes dès 21 h 00 (ou avant, sur demande) pour ceux qui veulent passer du temps dans la présence de Dieu et méditer sur leur année et leur vie. Nous serons en direct à 22 h 30 (heure du Centre, USA). Dégagez vos emplois du temps pour passer le reste de l’année dans la présence de Dieu. Bonne et heureuse année 2027 à tout le monde !'],['Podcast quotidien','Une parole pour chaque jour','Tous les jours sauf le dimanche, dans nos groupes WhatsApp et Telegram.',[['WhatsApp','https://chat.whatsapp.com/Cd2luzwYxRvDKACWgj2n1H'],['Telegram','https://t.me/CHRISTINUSMINISTRY']]],['Photos & vidéos','La vie à Christ In Us Ministry','Découvrez en images nos cultes, nos évangélisations et nos événements. Vous y étiez ? Retrouvez-vous et enregistrez vos photos.',[['Voir les photos','#photos']]]],nEvents:'Événements',nVideos:'Vidéos',vTitle:'Vidéos',vLead:'Messages de bienvenue, nouvelles et temps forts de Christ In Us Ministry.',vPlay:'Lire la vidéo',nNews:'Annonces',nDevo:'Message journalier',devoTitle:'Message journalier',devoLead:'Messages et flyers du ministère. Touchez-en un pour le voir en grand.',nPhotos:'Photos',nWatch:'Vidéos',nGive:'Dons',nPrayer:'Prière',kicker:'Bienvenue chez vous',title:'Christ en vous, l’espérance de la gloire.',verseRef:'Colossiens 1:27',aLive:'Voir le direct',aGive:'Donner',aPray:'Requête de prière',thisWeek:'Le flyer de la semaine — touchez pour agrandir',todayTag:'Aujourd’hui · dimanche 29 novembre',todayText:'Rejoignez-nous au culte de ce dimanche, où nous terminons la série « Éduquer la pensée humaine : le coucou dans le nid », qui vous transportera vers votre prochain niveau de gloire et de productivité.',
   evTitle:'Prochains événements',evLead:'Chaque dimanche : culte de 12 h 30 à 15 h 00 (heure du Centre, USA), ouverture des portes à 12 h 00. Rejoignez-nous au 712 16th Street, à Moline, Illinois, ou suivez-nous en ligne.',map:'Obtenir l’itinéraire',newsTitle:'Annonces',newsLead:'Les derniers flyers du ministère. Touchez-en un pour le voir en grand.',
   phTitle:'Photos des événements',phLead:'Après chaque événement, retrouvez-vous et enregistrez vos photos.',phAlbum:'Culte d’Action de Grâce 2026',phSoon:'Photos bientôt disponibles.',phHow:'Pour enregistrer une photo : touchez-la pour l’ouvrir en grand, puis appuyez longuement dessus et choisissez « Enregistrer ». Les vidéos se regardent ici ; pour en avoir une copie, demandez-nous sur WhatsApp.',nP:'photos',nV:'vidéos',vidTip:'Vidéo — pour en avoir une copie, demandez-nous sur WhatsApp.',
   wTitle:'Vidéos & Direct',wText:'Cultes du dimanche, enseignements et directs sur notre chaîne YouTube.',wBtn:'Ouvrir YouTube',gTitle:'Donner',gText:'Offrandes, dîmes et dons. Merci de soutenir l’œuvre de Dieu.',gBtn:'Donner en ligne',
@@ -322,7 +368,7 @@ const T={
   ev:[{d:'2026-12-06',t:'Culte du dimanche',s:'Début de la nouvelle série « Éduquer l’esprit humain »',time:'12 h 30 – 15 h 00 (heure du Centre, USA)',doors:'Ouverture des portes à 12 h 00'},
       {d:'2026-12-25',t:'Célébration de Noël',s:'Culte, suivi d’un dîner fraternel',time:'12 h 30 – 15 h 00 (heure du Centre, USA)',doors:'Ouverture des portes à 12 h 00'},
       {d:'2026-12-31',t:'Nuit de la traversée',s:'Veillée de prière à l’église dès 21 h 30 · En direct dès 22 h 30',time:'21 h 30 – 1 h 00 (heure du Centre, USA)',doors:'Ouverture des portes à 21 h 00'}],
-  fl:[['trav31','Nuit de la traversée — 31 décembre'],['luc214','Parole du jour — Luc 2:14'],['noel25','Joyeux Noël — Luc 2:11'],['mat123','Parole du jour — Matthieu 1:23'],['rom58','Parole du jour — Romains 5:8'],['gal522','Parole du jour — Galates 5:22'],['cor132','Parole du jour — 1 Corinthiens 13:2'],['bd20b','Bénédiction du dimanche — 2 Corinthiens 13:13'],['bd20','Bon dimanche — Psaume 122:1'],['abd117','Parole du jour — Abdias 1:17'],['ps112','Parole du jour — Psaume 1:1-2'],['jos18','Parole du jour — Josué 1:8'],['jac122','Parole du jour — Jacques 1:22-24'],['isa1027','Parole du jour — Ésaïe 10:27'],['th518','Parole du jour — 1 Thessaloniciens 5:18'],['luc41','Parole du jour — Luc 4:1'],['luc181b','Parole du jour — Luc 18:1'],['mt44','Parole du jour — Matthieu 4:4'],['tim478','Parole du jour — 1 Timothée 4:7-8'],['bd06','Bon dimanche — 6 décembre'],['isa819','Parole du jour — Ésaïe 8:19'],['isa634','Message journalier — Ésaïe 6:3-4'],['luc181','Message journalier — Luc 18:1'],['isa336','Message journalier — Ésaïe 33:6'],['dec','Bienvenue en décembre — notre mois de l’Esprit et de Reconnaissance'],['m2641','Message journalier — Matthieu 26:41'],['neh','Message journalier — Néhémie 1:5-6'],['prov','Message journalier — Proverbes 22:29'],['ps150','Message journalier — Psaume 150:6'],['ecc','Message journalier — Ecclésiaste 11:4-6'],['fin','Fin de la série « Le coucou dans le nid »']]}};
+  fl:[['luc214','Parole du jour — Luc 2:14'],['noel25','Joyeux Noël — Luc 2:11'],['mat123','Parole du jour — Matthieu 1:23'],['rom58','Parole du jour — Romains 5:8'],['gal522','Parole du jour — Galates 5:22'],['cor132','Parole du jour — 1 Corinthiens 13:2'],['bd20b','Bénédiction du dimanche — 2 Corinthiens 13:13'],['bd20','Bon dimanche — Psaume 122:1'],['abd117','Parole du jour — Abdias 1:17'],['ps112','Parole du jour — Psaume 1:1-2'],['jos18','Parole du jour — Josué 1:8'],['jac122','Parole du jour — Jacques 1:22-24'],['isa1027','Parole du jour — Ésaïe 10:27'],['th518','Parole du jour — 1 Thessaloniciens 5:18'],['luc41','Parole du jour — Luc 4:1'],['luc181b','Parole du jour — Luc 18:1'],['mt44','Parole du jour — Matthieu 4:4'],['tim478','Parole du jour — 1 Timothée 4:7-8'],['bd06','Bon dimanche — 6 décembre'],['isa819','Parole du jour — Ésaïe 8:19'],['isa634','Message journalier — Ésaïe 6:3-4'],['luc181','Message journalier — Luc 18:1'],['isa336','Message journalier — Ésaïe 33:6'],['dec','Bienvenue en décembre — notre mois de l’Esprit et de Reconnaissance'],['m2641','Message journalier — Matthieu 26:41'],['neh','Message journalier — Néhémie 1:5-6'],['prov','Message journalier — Proverbes 22:29'],['ps150','Message journalier — Psaume 150:6'],['ecc','Message journalier — Ecclésiaste 11:4-6'],['fin','Fin de la série « Le coucou dans le nid »']]}};
 let lang='en';try{const s=localStorage.getItem('ciumLang');if(s==='fr'||s==='en')lang=s;else{const p=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();if(p.startsWith('fr'))lang='fr'}}catch(e){}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const AL=[
@@ -382,6 +428,47 @@ const HERO=[
 ];
 const AUD={};
 const FLDATE={cross31:'2026-12-26',trav31:'2026-12-26',luc214:'2026-12-26',xmas25:'2026-12-25',noel25:'2026-12-25',mat123:'2026-12-24',rom58:'2026-12-23',gal522:'2026-12-22',cor132:'2026-12-21',bd20b:'2026-12-20',bd20:'2026-12-20',abd117:'2026-12-19',ps112:'2026-12-18',jos18:'2026-12-17',jac122:'2026-12-16',isa1027:'2026-12-14',th518:'2026-12-11',luc41:'2026-12-10',luc181b:'2026-12-09',mt44:'2026-12-08',tim478:'2026-12-07',bd06:'2026-12-06',isa819:'2026-12-05',isa634:'2026-12-04',luc181:'2026-12-03',isa336:'2026-12-02',dec:'2026-12-01',dec_en:'2026-12-01',m2641:'2026-11-30'};
+
+/* Event banners (16:9) shown in the top slider, soonest first, until their date; the month flyer comes after */
+const EVB=[
+ {from:'2026-12-26',until:'2026-12-31',img:{en:'cross31_169',fr:'trav31_169'},tag:['Crossover Night · Thursday, December 31','Nuit de la traversée · jeudi 31 décembre'],text:['Prayer vigil at the church from 9:30 PM (doors open at 9:00 PM). We go live at 10:30 PM Central Time, USA.','Veillée de prière à l’église dès 21 h 30 (ouverture des portes à 21 h 00). En direct dès 22 h 30 (heure du Centre, USA).']}
+];
+/* Videos: newest first. yt = YouTube id; or src/poster for a file in vid/. lang: 'both','fr' or 'en' */
+const VIDS=[
+ {yt:'OnMtpkFEzmo',lang:'both',d:'2026-12-26',t:['Christ In Us Ministry — latest video','Christ In Us Ministry — dernière vidéo']}
+];
+/* Theme of the year: shown from Jan 1, 2027 1:00 AM Central (07:00 UTC) to the end of 2027 */
+const THM='GEsQAw8IEEkVD0tPTQ9meHd6Jkk6Kw1meHcXOiw0Pw0AAAAAQUVVT1kQChIVUVlHWhcSf0dFQzAQDF8SX1QXJhEFAUJbREEVT0lXGw8IEBDV4/WX7YtQRUYXFwEQTV1XX0JbBkkCBUISW1xYFEkBBUhbQhJwDA1VHkVTXF4XExsaG0gSRFpSDhoQAVtXQxJEFxsaA0oSUVxTQxodDEFeEEFDAgcRTUtbQl8XAgcRTUldEFdPEwUaBFlBEGlRDBtVKkJWbRzV4/RXQQ0QQhANQ0sxLGN7dX4XUlhPXh8S8oUXIiQlLg9PHBIVBRtXVw1JEl4VWUlXOWXxuH9yQy0wTWHQsKt2LSe25GgSAgIFVEtZTQ9GEggXQVtFXxoSChJZDB0HCA1TXlz0ygxVCc+yqVdPEwUaBFlBEh4XQR9XVw0Q8pkXgenTAExbQxJbBkkFCFhCXFcXBwxVDkhHSBJGFgBVDkJcXlP0zR0HAkNGEF5SFhtVKURXRRJEBkkTAl9GWVReBhsUQQ1XRBJRBhsUTUlXEFVFAgcRHg1XSEJbDAABHgMS8okVT0lXHw8IEBBzIic8KGESAQMNUFtVr5oSfXNlNyA7T1BP',THFROM=Date.UTC(2027,0,1,7,0,0),THTO=Date.UTC(2028,0,1,6,0,0);
+function renderTheme(){const el=document.getElementById('theme'),now=Date.now();
+  if(now<THFROM||now>=THTO){el.hidden=true;if(now<THFROM&&THFROM-now<864e5&&!window._thT)window._thT=setTimeout(()=>{window._thT=0;renderTheme()},THFROM-now+800);return}
+  try{const b=Uint8Array.from(atob(THM),c=>c.charCodeAt(0)),k='cium-2027';for(let i=0;i<b.length;i++)b[i]^=k.charCodeAt(i%k.length);
+    const o=JSON.parse(new TextDecoder().decode(b))[lang];
+    el.innerHTML=`<span class="tl">${esc(o.l)}</span><h2>${esc(o.t)}</h2><blockquote>${esc(o.v)}</blockquote><p class="tr">${esc(o.r)}</p>`;el.hidden=false}catch(e){el.hidden=true}}
+let SL=[],sI=0;
+function renderSlides(){const k2=lang==='fr'?1:0;
+  SL=EVB.filter(x=>x.from<=TODAY&&x.until>=TODAY).sort((a,b)=>a.until.localeCompare(b.until)).concat([heroNow()]);
+  const tr=document.getElementById('strack');
+  tr.innerHTML=SL.map((x,i)=>`<button class="heroimg${x.portrait?' portrait':''}" data-src="img/${x.img[lang]}.jpg" data-c="${esc(x.tag[k2])}"><img src="img/${x.img[lang]}.jpg" alt="${esc(x.tag[k2])}"${i?' loading="lazy"':''}></button>`).join('');
+  const one=SL.length<2;
+  document.getElementById('sdots').innerHTML=one?'':SL.map((x,i)=>`<button type="button" data-s="${i}" aria-label="${i+1} / ${SL.length}"></button>`).join('');
+  document.getElementById('sPrev').hidden=one;document.getElementById('sNext').hidden=one;
+  sI=0;tr.scrollLeft=0;sCap()}
+function sCap(){const k2=lang==='fr'?1:0,x=SL[sI]||SL[0];
+  document.getElementById('sTag').textContent=x.tag[k2];document.getElementById('sText').textContent=x.text?x.text[k2]:T[lang].todayText;
+  document.querySelectorAll('#sdots button').forEach((b,i)=>b.setAttribute('aria-current',i===sI))}
+function sGo(i){const tr=document.getElementById('strack');i=Math.max(0,Math.min(SL.length-1,i));tr.scrollTo({left:i*(tr.clientWidth+14),behavior:'smooth'})}
+let VL=[],vI=0;
+function vThumb(v){return v.yt?`https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg`:v.poster}
+function renderVids(){const sec=document.getElementById('videos');
+  VL=VIDS.filter(v=>(v.lang==='both'||v.lang===lang)&&(v.d||'')<=TODAY).sort((a,b)=>(b.d||'').localeCompare(a.d||''));
+  sec.hidden=!VL.length;document.getElementById('navVid').hidden=!VL.length;if(!VL.length)return;
+  vI=0;vShow(false)}
+function vShow(play){const k2=lang==='fr'?1:0,v=VL[vI],f=document.getElementById('vFeat');
+  if(play){f.innerHTML=v.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&rel=0&playsinline=1" title="${esc(v.t[k2])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:`<video src="${v.src}" poster="${v.poster||''}" controls playsinline autoplay></video>`}
+  else f.innerHTML=`<button class="vplay" type="button" aria-label="${esc(T[lang].vPlay)} — ${esc(v.t[k2])}"><img src="${vThumb(v)}" alt="" onerror="this.remove()"><span class="pbtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>`;
+  document.getElementById('vCap').textContent=v.t[k2];
+  const r=document.getElementById('vRail');r.hidden=VL.length<2;
+  r.innerHTML=VL.length<2?'':VL.map((x,i)=>`<button class="vcard" type="button" data-v="${i}" aria-current="${i===vI}"><div class="th"><img loading="lazy" src="${vThumb(x)}" alt="" onerror="this.remove()"><i>▶</i></div><span>${esc(x.t[k2])}</span></button>`).join('')}
 function heroNow(){let h=HERO[0];for(const x of HERO)if(x.from<=TODAY)h=x;return h}
 function render(){
   const L=T[lang];document.documentElement.lang=lang;
@@ -402,8 +489,7 @@ function render(){
   document.querySelectorAll('[data-lang]').forEach(e=>e.hidden=e.dataset.lang!==lang);
   document.getElementById('devo').hidden=lang==='en';document.getElementById('navDevo').hidden=lang==='en';
   document.getElementById('langfabt').textContent=lang==='en'?'Français':'English';document.getElementById('langfab').setAttribute('aria-label',lang==='en'?'Passer en français':'Switch to English');
-  const H=heroNow(),k2=lang==='fr'?1:0,hi='img/'+H.img[lang]+'.jpg';document.getElementById('heroImg').src=hi;const hb=document.getElementById('heroBtn');hb.dataset.src=hi;hb.classList.toggle('portrait',!!H.portrait);
-  document.querySelector('[data-i=todayTag]').textContent=H.tag[k2];document.querySelector('[data-i=todayText]').textContent=H.text?H.text[k2]:L.todayText;updForm();
+  renderTheme();renderSlides();renderVids();updForm();
   document.getElementById('annList').innerHTML=L.ann.map(([k,h,p,ln])=>`<article${ln&&ln.length===1?` class="go" data-go="${ln[0][1]}" tabindex="0" role="link"`:''}><p class="k">${esc(k)}</p><h3>${esc(h)}</h3><p>${esc(p)}</p>${ln?`<p class="alinks">${ln.map(([t,u])=>u[0]==='#'?`<a href="${u}">${esc(t)} →</a>`:`<a href="${u}" target="_blank" rel="noopener">${esc(t)} →</a>`).join('')}</p>`:''}</article>`).join('');
   document.getElementById('rail').innerHTML=L.fl.filter(([k])=>(FLDATE[k]||'')<=TODAY).map(([k,c])=>`<div class="fcell"><button class="flyer" data-src="img/${k}.jpg" data-c="${esc(c)}"${lang==='fr'&&AUD[k]?` data-aud="${AUD[k]}"`:''}><img loading="lazy" src="img/${k}.jpg" alt=""><span>${esc(c)}</span></button>${lang==='fr'&&AUD[k]?`<button type="button" class="flisten" data-k="${k}"><i>▶</i>Écouter le podcast</button>`:''}</div>`).join('');
 }
@@ -435,6 +521,14 @@ function playLatest(){const ks=Object.keys(AUD).filter(k=>(FLDATE[k]||'')<=TODAY
 document.addEventListener('click',e=>{const l=e.target.closest('.flisten');if(!l)return;const b=l.parentNode.querySelector('.flyer');if(b){b.click();daud.play().catch(()=>{})}});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#listen"]');if(!a)return;e.preventDefault();e.stopPropagation();playLatest()},true);
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+(()=>{const tr=document.getElementById('strack');let tm;
+ tr.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const i=Math.round(tr.scrollLeft/(tr.clientWidth+14));if(i!==sI){sI=i;sCap()}},60)},{passive:true});
+ document.getElementById('sPrev').addEventListener('click',()=>sGo(sI-1));document.getElementById('sNext').addEventListener('click',()=>sGo(sI+1));
+ document.getElementById('sdots').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b)sGo(+b.dataset.s)});
+ document.getElementById('vFeat').addEventListener('click',e=>{if(e.target.closest('.vplay'))vShow(true)});
+ document.getElementById('vRail').addEventListener('click',e=>{const b=e.target.closest('.vcard');if(!b)return;vI=+b.dataset.v;vShow(true);document.getElementById('videos').scrollIntoView({behavior:'smooth',block:'start'})});
+})();
 render();
-}</script>
+}
+</script>
 </body></html>
