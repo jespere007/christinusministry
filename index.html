@@ -469,7 +469,9 @@ function renderVids(){const sec=document.getElementById('videos');
   sec.hidden=!VL.length;document.getElementById('navVid').hidden=!VL.length;if(!VL.length)return;
   vI=0;vShow(false)}
 function vShow(play){const k2=lang==='fr'?1:0,v=VL[vI],f=document.getElementById('vFeat');
-  if(play){f.innerHTML=v.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&rel=0&playsinline=1" title="${esc(v.t[k2])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:`<video src="${v.src}" poster="${v.poster||''}" controls playsinline autoplay></video>`}
+  /* YouTube: show YouTube's own player so one tap on its button starts the video (iPhones block a start from outside the player) */
+  if(v.yt)f.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?rel=0&playsinline=1" title="${esc(v.t[k2])}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  else if(play)f.innerHTML=`<video src="${v.src}" poster="${v.poster||''}" controls playsinline autoplay></video>`;
   else f.innerHTML=`<button class="vplay" type="button" aria-label="${esc(T[lang].vPlay)} — ${esc(v.t[k2])}"><img src="${vThumb(v)}" alt="" onerror="this.remove()"><span class="pbtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>`;
   document.getElementById('vCap').textContent=v.t[k2];
   const r=document.getElementById('vRail');r.hidden=VL.length<2;
